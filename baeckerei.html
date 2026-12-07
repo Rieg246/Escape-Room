@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Die Weihnachtsbäckerei von Oma Zimtstern</title>
+<meta name="claude:search" content="Digitaler Escape Room für Klasse 6 zu Brüchen und Dezimalzahlen: Die Weihnachtsbäckerei von Oma Zimtstern. Gruppen lösen sechs Türen mit verschlüsselten Rechenrätseln und lesen am Ende eine Botschaft in Bilderschrift. Comic-Stil mit Eule Eugine, Musik und Klängen.">
+<style>
+:root{--bar:#3b2414;--bg:#f7f1e6;--acc:#2f6f8f;--red:#c0392b;--ok:#27ae60;--title:#3b2414;--task:#eef5f8}
+:root{--bar:#7a1f1f;--bg:#fbeee0;--acc:#1f6f43;--title:#7a1f1f;--task:#eef7f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#1d1d1d;font-size:19px;line-height:1.45}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 20px;background:var(--acc);color:#fff;font-weight:bold;min-height:48px;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.sec{background:#fff;color:var(--title);border:2px solid var(--title)}
+input{font:inherit;font-size:22px;padding:10px 12px;border:2px solid #999;border-radius:10px;width:100%;text-transform:uppercase;letter-spacing:2px;background:#fff}
+#bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;background:var(--bar);color:#fff;padding:8px 14px}
+#owlbtn svg{height:52px;width:auto;flex-shrink:0;user-select:none;-webkit-user-select:none;display:block}
+#doors{display:flex;gap:6px;flex:1;flex-wrap:wrap}
+.door{width:38px;height:38px;border-radius:8px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-weight:bold}
+.door.done{background:var(--ok)}.door.cur{background:#f2a33a;color:#3b2414}
+.icon{background:rgba(255,255,255,.15);padding:6px 10px;min-height:40px;font-size:20px}
+.icon.off{opacity:.4}
+#timer{font-size:26px;font-weight:bold;font-variant-numeric:tabular-nums;min-width:96px;text-align:right}
+#timer.late{color:#ff8a80}
+#feathers{display:flex;gap:2px;align-items:center}.feather{width:18px;height:40px}
+#ansicht{position:relative;z-index:4;background:#fff3b0;padding:8px 14px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;border-bottom:2px solid #e0b870}
+main{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:18px;padding:18px 22px;box-shadow:0 2px 10px rgba(0,0,0,.12);margin-bottom:16px}
+h1{font-size:28px;margin:4px 0 10px;color:var(--title)}h2{font-size:22px;margin:10px 0 8px;color:var(--title)}
+.say{display:flex;gap:14px;align-items:center;margin:8px 0}
+.say .av{flex-shrink:0;width:96px;text-align:center;font-size:62px;line-height:1}
+.say .av svg{height:112px;width:auto}
+.say .av small{display:block;font-size:13px;font-weight:bold;color:var(--title);margin-top:2px}
+.bubble{background:#fff8e8;border:2px solid #e0b870;border-radius:16px;padding:12px 16px;flex:1}
+.note{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt',cursive;background:#fffdf3;border:1px solid #d9cfa8;box-shadow:3px 3px 0 rgba(0,0,0,.15);padding:14px 18px;transform:rotate(-1.2deg);flex:1;font-size:20px;background-image:repeating-linear-gradient(transparent 0 29px,#e4eaf5 29px 30px)}
+.note .sig{text-align:right;font-weight:bold}
+.screen{font-family:'Courier New',monospace;background:#0f2416;color:#6dff8f;border:4px solid #555;border-radius:10px;padding:12px 16px;flex:1;font-size:19px;letter-spacing:1px;text-shadow:0 0 6px rgba(109,255,143,.6)}
+.task{background:var(--task);border-left:7px solid var(--acc);border-radius:10px;padding:10px 14px;margin:10px 0}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;line-height:1.1;font-size:.95em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.mx{margin-right:1px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.answer{display:flex;gap:10px;align-items:stretch;margin-top:14px}
+.answer input{flex:1}
+.msg{margin-top:10px;font-weight:bold;min-height:28px}
+.msg.bad{color:var(--red)}.msg.good{color:var(--ok)}
+.shake{animation:sh .4s}@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+.mini{width:70px;font-size:20px;text-align:center;padding:6px;letter-spacing:0;text-transform:none;display:inline-block}
+.tx{display:block!important;background:#fff!important}
+.item{display:flex;align-items:center;gap:8px;background:#f6f6f6;border-radius:12px;padding:6px 10px;margin:4px 0;font-size:21px;flex-wrap:wrap}
+.tog{min-height:44px;padding:4px 14px;background:#fff;color:var(--title);border:2px solid var(--title);font-size:20px}
+.tog.on{background:var(--title);color:#fff}
+.sym{font-size:30px;font-weight:bold;min-width:34px;text-align:center;color:var(--red)}
+.box2{border:2px solid #d8c4a2;border-radius:14px;padding:6px 10px;margin:8px 0}
+.mt td{border:1px solid #ccc;padding:3px 8px;font-size:17px;background:#fff}
+.grid td{width:52px;height:46px;text-align:center;border:2px solid #888;font-weight:bold;font-size:22px;background:#fff;cursor:pointer;user-select:none}
+.grid th{font-size:18px}.grid .cx{color:var(--acc)}.grid .cy{color:var(--red)}
+.grid td.sel{background:#ffe08a}
+.grid.map td{background:#eef6ff;border-color:#7aa7d6}
+.dot{width:54px;height:54px;border-radius:50%;border:3px solid #333;display:inline-block}
+.legend{display:flex;flex-wrap:wrap;gap:10px}.legend div{text-align:center;font-size:17px;width:72px}
+.slots{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.slot{width:60px;height:60px;border-radius:50%;border:3px dashed #888;background:#fafafa}
+.lslot{width:52px;height:60px;border:3px solid #888;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:var(--red);background:#fff}
+.cbtn{width:58px;height:58px;border-radius:50%;border:3px solid #333;padding:0;min-height:0}
+.lamps{display:flex;gap:12px;align-items:flex-end}
+.lampb{width:56px;height:56px;border-radius:50%;background:#555;border:3px solid #222;padding:0;min-height:0}
+.lampb.on{background:#ffd34d;box-shadow:0 0 18px #ffbf00}
+.lw{text-align:center;font-size:16px;font-weight:bold}
+.lrow{display:flex;gap:18px;align-items:center;flex-wrap:wrap;padding:10px;border:2px solid #eee;border-radius:14px;margin:8px 0}
+.lrow .q{flex:1;min-width:240px;font-size:21px}
+.dial{display:flex;gap:14px;justify-content:center;margin:14px 0}
+.dcol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.dcol button{min-height:44px;width:64px;padding:0;font-size:22px}
+.dnum{width:64px;height:76px;border:4px solid var(--title);border-radius:12px;background:linear-gradient(#ddd,#fff 30%,#fff 70%,#ddd);font-size:44px;font-weight:bold;display:flex;align-items:center;justify-content:center;font-family:'Courier New',monospace}
+.wall{display:flex;flex-direction:column;align-items:center;margin:20px 0}
+.wrow{display:flex}
+.brick{width:132px;height:62px;border:3px solid var(--title);background:#fff;display:flex;align-items:center;justify-content:center;font-size:22px;margin:-1.5px;position:relative}
+.brick input{width:100px;font-size:20px;text-align:center;padding:4px;letter-spacing:0;text-transform:none;border:1px dashed #aaa}
+.star{position:absolute;top:-14px;right:-8px;font-size:26px;filter:drop-shadow(0 1px 1px #0005)}
+.nl{width:100%;overflow-x:auto}
+.ordc{display:flex;flex-wrap:wrap;gap:10px}
+.oc{width:100px;border:3px solid #555;border-radius:12px;padding:6px;text-align:center;background:#fff;color:#1d1d1d;min-height:0;font-weight:normal}
+.oc .v{font-size:24px;height:56px;display:flex;align-items:center;justify-content:center}
+.oc .l{background:var(--title);color:#fff;border-radius:6px;font-weight:bold;font-size:20px}
+.oc.used{opacity:.35}
+.oc .n{font-size:15px;color:var(--red);font-weight:bold;min-height:18px}
+.knobs{display:flex;gap:30px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.knob{text-align:center}
+.knob svg{width:190px;height:190px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.kval{font-size:30px;font-weight:bold;font-family:'Courier New',monospace;color:#ffd34d;min-width:110px;display:inline-block}
+.oven{border-radius:18px;background:#333;padding:14px;margin:10px auto;max-width:420px;text-align:center;color:#fff}
+.oven .win{height:110px;border-radius:12px;background:#222;border:6px solid #777;display:flex;align-items:center;justify-content:center;font-size:44px;transition:background 1s}
+.oven.hot .win{background:radial-gradient(#ffb347,#c2410c);box-shadow:0 0 30px #ff8c00}
+.px td{width:66px;height:56px;border:2px solid #777;text-align:center;font-size:20px;background:#fff;cursor:pointer;user-select:none}
+.px td.on{background:#f8b4d9}
+.mirror{border:3px dashed #999;border-radius:12px;padding:14px;font-size:22px;transition:transform .6s;background:#fff}
+.mirror.flip{transform:scaleX(-1)}
+.mirror.flipped{transform:scaleX(1)}
+.pathg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pf{border:3px solid #999;border-radius:12px;padding:8px;background:#fff;opacity:.55}
+.pf.cur{opacity:1;border-color:var(--acc);box-shadow:0 0 0 4px #9fd0ea}
+.pf.vis{opacity:1;background:#e9f9ee;border-color:var(--ok)}
+.pf .h{display:flex;justify-content:space-between;font-weight:bold}
+.pf button{min-height:40px;padding:4px 10px;margin:3px 2px;font-size:18px}
+.tf{display:flex;align-items:center;gap:8px;background:#f6f6f6;border-radius:12px;padding:8px 10px;margin:6px 0;font-size:21px;flex-wrap:wrap}
+.tf .s{flex:1;min-width:220px}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.plug{display:flex;align-items:center;gap:10px;border:3px solid #999;border-radius:12px;padding:8px 10px;margin:6px 0;background:#fff;cursor:pointer;font-size:21px;min-height:56px;color:#1d1d1d;width:100%;font-weight:normal}
+.plug .pd{width:26px;height:26px;border-radius:50%;border:3px solid #333;background:#fff;flex-shrink:0}
+.plug.sel{box-shadow:0 0 0 4px #ffd34d}
+.plug .lt{margin-left:auto;font-weight:bold;background:var(--title);color:#fff;border-radius:6px;padding:0 8px}
+.clockw{display:flex;gap:24px;flex-wrap:wrap;align-items:center;justify-content:center}
+.clockw svg{width:280px;height:280px;touch-action:none;user-select:none;-webkit-user-select:none}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:20;padding:16px}
+#modal .card{max-width:620px;width:100%;max-height:92vh;overflow:auto}
+.hidden{display:none!important}
+.big{font-size:40px;font-weight:bold;color:var(--title)}
+/* Comic-Rebus */
+.comic{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue','Marker Felt',cursive}
+.rebus{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;margin:16px 0}
+.rword{display:flex;gap:6px;align-items:flex-start;background:#fff;border:4px solid #111;border-radius:16px;padding:10px 12px;box-shadow:5px 5px 0 #111}
+.rword:nth-child(odd){transform:rotate(-1.5deg)}.rword:nth-child(even){transform:rotate(1.2deg)}
+.rp{display:flex;flex-direction:column;align-items:center;min-width:54px}
+.rp .em{font-size:64px;line-height:1.1}
+.rp .lt{font-size:54px;font-weight:bold;line-height:1.2;color:#111}
+.rp .cnt{display:flex;gap:2px;margin-top:2px}.rp .cnt i{width:9px;height:9px;border:1.5px solid #666;border-radius:2px}
+.ops{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-top:4px;max-width:130px}
+.op{font-size:22px;font-weight:bold;border:2px solid #111;border-radius:8px;padding:0 6px;background:#fff59d}
+.op.del{text-decoration:line-through;text-decoration-color:#d00;text-decoration-thickness:3px;background:#ffcdd2}
+.reveal{font-size:44px;font-weight:bold;text-align:center;color:var(--title);margin:12px 0}
+.burst{animation:pop .6s}@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (max-width:640px){body{font-size:17px}.say .av{width:70px;font-size:44px}.say .av svg{height:80px}.door{width:28px;height:28px}.brick{width:90px}.brick input{width:70px}}
+</style></head>
+<body>
+<canvas id="snow"></canvas>
+<div id="bar"><span id="owlbtn"></span><div id="doors"></div>
+<button class="icon" id="bm" title="Musik">🎵</button><button class="icon" id="bs" title="Töne">🔊</button>
+<div id="feathers"></div><div id="timer">40:00</div></div>
+<div id="ansicht" class="hidden"></div>
+<main id="main"></main>
+<div id="modal"><div class="card" id="mcard"></div></div>
+<script>
+const R={"key": "eugine-baeckerei-v1", "title": "Die Weihnachtsbäckerei von Oma Zimtstern", "owl": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 -42 200 294\">\n<path d=\"M 50 18 L 84 46 Q 100 40 116 46 L 150 18 L 156 74 C 178 108 180 162 170 192 C 158 224 130 236 100 236 C 70 236 42 224 30 192 C 20 162 22 108 44 74 Z\" fill=\"#8a5a36\" stroke=\"#3b2414\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<ellipse cx=\"100\" cy=\"180\" rx=\"40\" ry=\"44\" fill=\"#ecd1a6\" stroke=\"#3b2414\" stroke-width=\"2.5\"/>\n<path d=\"M 80 162 Q 86 170 92 162 M 94 162 Q 100 170 106 162 M 108 162 Q 114 170 120 162 M 73 180 Q 79 188 85 180 M 87 180 Q 93 188 99 180 M 101 180 Q 107 188 113 180 M 115 180 Q 121 188 127 180 M 80 198 Q 86 206 92 198 M 94 198 Q 100 206 106 198 M 108 198 Q 114 206 120 198\" fill=\"none\" stroke=\"#b07c4a\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>\n<path d=\"M 44 128 C 22 160 26 204 62 218 C 54 190 54 156 44 128 Z\" fill=\"#6a4226\" stroke=\"#3b2414\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M 156 128 C 178 160 174 204 138 218 C 146 190 146 156 156 128 Z\" fill=\"#6a4226\" stroke=\"#3b2414\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<path d=\"M 100 70 C 80 50 38 56 40 96 C 42 128 80 134 100 116 C 120 134 158 128 160 96 C 162 56 120 50 100 70 Z\" fill=\"#f6e6cc\" stroke=\"#3b2414\" stroke-width=\"3\"/>\n<circle cx=\"72\" cy=\"96\" r=\"21\" fill=\"#fff\" stroke=\"#3b2414\" stroke-width=\"3\"/>\n<circle cx=\"128\" cy=\"96\" r=\"21\" fill=\"#fff\" stroke=\"#3b2414\" stroke-width=\"3\"/>\n<circle cx=\"75\" cy=\"98\" r=\"11\" fill=\"#2a1a10\"/><circle cx=\"125\" cy=\"98\" r=\"11\" fill=\"#2a1a10\"/>\n<circle cx=\"79\" cy=\"93\" r=\"3.5\" fill=\"#fff\"/><circle cx=\"129\" cy=\"93\" r=\"3.5\" fill=\"#fff\"/>\n<path d=\"M 100 106 L 109 115 L 100 132 L 91 115 Z\" fill=\"#f2a33a\" stroke=\"#3b2414\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<path d=\"M 76 232 Q 72 242 74 247 M 84 234 L 84 248 M 92 232 Q 96 242 94 247 M 108 232 Q 104 242 106 247 M 116 234 L 116 248 M 124 232 Q 128 242 126 247\" fill=\"none\" stroke=\"#e08a1e\" stroke-width=\"5\" stroke-linecap=\"round\"/>\n<g><path d=\"M44 46 C 58 4, 112 -34, 170 -26 C 152 -6, 150 18, 156 46 Z\" fill=\"#d32f2f\" stroke=\"#3b2414\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<rect x=\"36\" y=\"38\" width=\"128\" height=\"20\" rx=\"10\" fill=\"#fff\" stroke=\"#3b2414\" stroke-width=\"3\"/>\n<circle cx=\"171\" cy=\"-26\" r=\"13\" fill=\"#fff\" stroke=\"#3b2414\" stroke-width=\"3\"/></g></svg>", "music": {"bpm": 100, "tracks": [{"wave": "triangle", "vol": 0.45, "bell": true, "notes": [[72, 1], [72, 1], [79, 1], [79, 1], [81, 1], [81, 1], [79, 2], [77, 1], [77, 1], [76, 1], [76, 1], [74, 1], [74, 1], [72, 2], [79, 1], [79, 1], [77, 1], [77, 1], [76, 1], [76, 1], [74, 2], [79, 1], [79, 1], [77, 1], [77, 1], [76, 1], [76, 1], [74, 2], [72, 1], [72, 1], [79, 1], [79, 1], [81, 1], [81, 1], [79, 2], [77, 1], [77, 1], [76, 1], [76, 1], [74, 1], [74, 1], [72, 2], [0, 4]]}, {"wave": "sine", "vol": 0.45, "notes": [[48, 4], [53, 2], [48, 2], [53, 2], [48, 2], [55, 2], [48, 2], [48, 2], [53, 2], [48, 2], [55, 2], [48, 2], [53, 2], [48, 2], [55, 2], [48, 4], [53, 2], [48, 2], [53, 2], [48, 2], [55, 2], [48, 2], [0, 4]]}]}, "snow": true, "snowColor": "rgba(150,180,220,.75)", "theme": ":root{--bar:#7a1f1f;--bg:#fbeee0;--acc:#1f6f43;--title:#7a1f1f;--task:#eef7f0}", "startSfx": "beep", "endSfx": "kaching", "intro": [{"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Willkommen in meiner Weihnachtsbäckerei! Morgen ist der große Weihnachtsmarkt. Heute um 18 Uhr bauen wir unseren Stand auf. Bis dahin müssen die Zimtsterne fertig sein."}, {"who": "screen", "av": "🤖", "name": "OFENIX", "text": "PIEP. PIEP. FEHLER 404. REZEPT NICHT GEFUNDEN. ALLE SCHRÄNKE VERRIEGELT. OFEN VERRIEGELT. KASSE VERRIEGELT."}, {"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Oh nein! Unser Backroboter OFENIX hat einen Fehler. Er hat alles abgeschlossen. Und er spricht nur noch in Rätseln."}, {"who": "eugine", "text": "Keine Sorge, Oma Zimtstern! Ich habe meine Weihnachtsmütze auf und meine besten Rechenprofis dabei. Wir haben 40 Minuten. Los geht es!"}], "doors": [{"type": "numberline", "title": "Die Zutaten-Waage", "markers": [["", "0"], ["K", ""], ["O", "0,1"], ["T", ""], ["E", "0,2"], ["Z", ""], ["B", "0,3"], ["A", ""], ["N", "0,4"], ["M", ""], ["R", "0,5"], ["U", ""], ["I", "0,6"], ["S", ""], ["L", "0,7"], ["P", ""], ["D", "0,8"], ["H", ""], ["G", "0,9"], ["E", ""], ["", "1"]], "unit": "kg", "tasks": ["Butter: <span class=\"fr\"><span>1</span><span>4</span></span> kg", "Mehl: <span class=\"fr\"><span>3</span><span>5</span></span> kg", "Zucker: <span class=\"fr\"><span>9</span><span>20</span></span> kg", "Mandeln: <span class=\"fr\"><span>3</span><span>20</span></span> kg"], "enterSfx": "beep", "story": [{"who": "screen", "av": "🤖", "name": "OFENIX", "text": "ZUTAT GESUCHT. WIEGEN SIE: BUTTER, MEHL, ZUCKER, MANDELN. DER ZEIGER ZEIGT DEN BUCHSTABEN."}], "task": "Auf der Waage ist ein Zahlenstrahl von 0 kg bis 1 kg. Zwischen zwei Zahlen liegen zwei Schritte. Sucht jede Menge auf dem Zahlenstrahl. Über der Stelle steht ein Buchstabe. Die Buchstaben in der Reihenfolge der Zutaten ergeben das Wort. Tippt auf Buchstaben, um sie zu markieren.", "tip": "Wandelt jeden Bruch in eine Dezimalzahl um. Ein Schritt auf meiner Waage ist 0,05 kg. Das ist ein Zwanzigstel.", "after": [{"who": "screen", "av": "🤖", "name": "OFENIX", "text": "ZUTAT ERKANNT: ZIMT. GEWÜRZSCHRANK ENTRIEGELT. PIEP."}, {"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Wunderbar! Ohne Zimt keine Zimtsterne."}], "ans": 2089626415}, {"type": "table", "title": "Das Rezeptbuch", "tasks": ["Butter: <span class=\"fr\"><span>1</span><span>4</span></span> kg · 3 = <input class=\"mini\" inputmode=\"decimal\">", "Milch: 0,2 l · 3 = <input class=\"mini\" inputmode=\"decimal\">", "Puderzucker: <span class=\"fr\"><span>2</span><span>3</span></span> von <span class=\"fr\"><span>3</span><span>4</span></span> kg = <input class=\"mini\" inputmode=\"decimal\">", "Zimt: 1,5 Teelöffel · 4 = <input class=\"mini\" inputmode=\"decimal\">", "Mandeln: <span class=\"fr\"><span>3</span><span>8</span></span> kg + <span class=\"fr\"><span>1</span><span>4</span></span> kg = <input class=\"mini\" inputmode=\"decimal\">"], "table": [["<span class=\"fr\"><span>1</span><span>4</span></span>", "A"], ["0,6", "T"], ["<span class=\"fr\"><span>5</span><span>7</span></span>", "I"], ["<span class=\"fr\"><span>3</span><span>4</span></span>", "S"], ["<span class=\"fr\"><span>1</span><span>3</span></span>", "K"], ["6", "R"], ["0,06", "O"], ["<span class=\"fr\"><span>1</span><span>2</span></span>", "E"], ["0,15", "L"], ["<span class=\"fr\"><span>5</span><span>8</span></span>", "N"]], "tableTitle": "OFENIX-Geheimtabelle", "enterSfx": "paper", "story": [{"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Wir brauchen drei Bleche voller Plätzchen. Das Rezept ist aber nur für ein Blech."}, {"who": "screen", "av": "🤖", "name": "OFENIX", "text": "REZEPT VERSCHLÜSSELT. BERECHNEN SIE DIE MENGEN. JEDES ERGEBNIS HAT EINEN BUCHSTABEN."}], "task": "Berechnet die Mengen. Kürzt jedes Ergebnis so weit wie möglich. Sucht das Ergebnis in der Geheimtabelle. Die Buchstaben von a) bis e) ergeben das Wort.", "tip": "Wer bei Brüchen Nenner und Nenner addiert, landet bei falschen Buchstaben. Und „von“ heißt „mal“.", "after": [{"who": "screen", "av": "🤖", "name": "OFENIX", "text": "REZEPT GELADEN: ZIMTSTERNE. TEIG BEREIT ZUM MISCHEN."}, {"who": "eugine", "text": "Jetzt kommt der Teig in die Schüssel!"}], "ans": 231866619}, {"type": "order", "title": "Die Rührschüssel", "cards": [["<span class=\"fr\"><span>7</span><span>20</span></span> kg", "E"], ["<span class=\"fr\"><span>1</span><span>8</span></span> kg", "M"], ["0,4 kg", "L"], ["0,2 kg", "A"], ["0,3 kg", "D"], ["<span class=\"fr\"><span>1</span><span>4</span></span> kg", "N"]], "fullSfx": "mixer", "story": [{"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Der Mixer ist pingelig. Er will die Zutaten in der richtigen Reihenfolge haben."}, {"who": "screen", "av": "🤖", "name": "OFENIX", "text": "ZUTATEN DER GRÖSSE NACH EINFÜLLEN. KLEINSTE MENGE ZUERST."}], "task": "Tippt die Zutaten der Größe nach an. Beginnt mit der kleinsten Menge. Die Buchstaben ergeben die geheime Zutat.", "tip": "Ein Achtel ist kleiner als ein Fünftel. Macht aus allen Mengen Dezimalzahlen, dann seht ihr es sofort.", "after": [{"who": "eugine", "text": "Brrrrr! Der Mixer brummt. Der Teig ist fertig und duftet nach Mandeln."}, {"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Jetzt schnell ausstechen und ab in den Ofen!"}], "ans": 2676970954}, {"type": "knobs", "title": "Der Backofen", "icon": "⭐🍪⭐", "checkText": "🔥 Ofen einschalten", "okSfx": "oven", "delay": 4200, "tasks": ["Temperatur: Der Ofen schafft höchstens 240 °C. Die Zimtsterne brauchen <span class=\"fr\"><span>3</span><span>4</span></span> davon.", "Backzeit: Die Zimtsterne brauchen <span class=\"fr\"><span>1</span><span>5</span></span> Stunde."], "knobs": [{"label": "Temperatur", "min": 0, "max": 250, "step": 10, "major": 50, "unit": "°C"}, {"label": "Zeitschaltuhr", "min": 0, "max": 60, "step": 1, "major": 10, "unit": "min"}], "enterSfx": "beep", "story": [{"who": "screen", "av": "🤖", "name": "OFENIX", "text": "OFEN VERRIEGELT. TEMPERATUR UND BACKZEIT EINSTELLEN. FALSCHE WERTE = KOHLE."}], "task": "Rechnet die Temperatur und die Backzeit aus. Dreht die Regler mit dem Finger oder der Maus. Ihr könnt auch − und + drücken oder gedrückt halten. Dann schaltet den Ofen ein.", "tip": "Eine Stunde hat 60 Minuten. „Von“ heißt „mal“. Und drei Viertel ist mehr als die Hälfte.", "after": [{"who": "eugine", "text": "Ding! Die Zimtsterne sind goldbraun. Die ganze Bäckerei duftet."}, {"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Perfekt! Jetzt fehlt nur noch der Zuckerguss."}], "ans": 3789682499}, {"type": "pixel", "cells": ["<span class=\"fr\"><span>3</span><span>8</span></span>", "<span class=\"fr\"><span>30</span><span>40</span></span>", "<span class=\"fr\"><span>75</span><span>100</span></span>", "<span class=\"fr\"><span>33</span><span>44</span></span>", "<span class=\"fr\"><span>7</span><span>8</span></span>", "<span class=\"fr\"><span>24</span><span>32</span></span>", "<span class=\"fr\"><span>4</span><span>3</span></span>", "<span class=\"fr\"><span>13</span><span>20</span></span>", "<span class=\"fr\"><span>3</span><span>5</span></span>", "<span class=\"fr\"><span>27</span><span>36</span></span>", "<span class=\"fr\"><span>1</span><span>4</span></span>", "<span class=\"fr\"><span>5</span><span>6</span></span>", "<span class=\"fr\"><span>4</span><span>5</span></span>", "0,25", "<span class=\"fr\"><span>12</span><span>16</span></span>", "<span class=\"fr\"><span>11</span><span>16</span></span>", "7,5", "<span class=\"fr\"><span>9</span><span>12</span></span>", "<span class=\"fr\"><span>21</span><span>28</span></span>", "<span class=\"fr\"><span>8</span><span>10</span></span>", "0,34", "<span class=\"fr\"><span>9</span><span>16</span></span>", "0,8", "<span class=\"fr\"><span>2</span><span>3</span></span>", "<span class=\"fr\"><span>15</span><span>20</span></span>", "0,75", "0,075", "<span class=\"fr\"><span>15</span><span>25</span></span>", "<span class=\"fr\"><span>6</span><span>9</span></span>", "<span class=\"fr\"><span>6</span><span>8</span></span>", "0,57", "<span class=\"fr\"><span>3</span><span>4</span></span>", "<span class=\"fr\"><span>18</span><span>24</span></span>", "0,750", "0,7"], "cols": 5, "title": "Die Streusel-Maschine", "okSfx": "sparkle", "story": [{"who": "screen", "av": "🤖", "name": "OFENIX", "text": "STREUSEL-MASCHINE BEREIT. NUR PLÄTZCHEN MIT DEM WERT DES TAGES BEKOMMEN STREUSEL. WERT DES TAGES: DREI VIERTEL."}], "task": "Tippt alle Plätzchen an, die genau den Wert <span class=\"fr\"><span>3</span><span>4</span></span> haben. Ein falsch angetipptes Plätzchen tippt ihr noch einmal an. Erst wenn alle richtigen Plätzchen leuchten und kein falsches, geht die Tür auf. Dabei entsteht ein Bild.", "tip": "Drei Viertel hat viele Kostüme. Kürzt jeden Bruch. Und 0,75 gehört auch dazu.", "after": [{"who": "eugine", "text": "Pfffft! Bunte Streusel regnen auf die Zimtsterne."}, {"who": "screen", "av": "🤖", "name": "OFENIX", "text": "ZUCKERGUSS FERTIG. LETZTER FEHLER: KASSE."}], "ans": 833316054}, {"type": "mirror", "title": "Die Kasse", "noteTitle": "OFENIX-Zettel", "tasks": ["6 Tüten Zimtsterne kosten je 2,50 €. Wie viel kosten alle Tüten zusammen?", "Oma backt 40 Lebkuchen. <span class=\"fr\"><span>3</span><span>4</span></span> davon verkauft sie in der ersten Stunde. Wie viele Lebkuchen sind das?", "5 Becher Kinderpunsch kosten je 1,80 €. Wie viel kosten sie zusammen?"], "note": "<b>Code der Kasse:</b><br>Die 1. Ziffer ist die Einerziffer von Aufgabe a).<br>Die 2. Ziffer ist die Zehnerziffer von Aufgabe b).<br>Die 3. Ziffer ist das Ergebnis von Aufgabe c).", "story": [{"who": "screen", "av": "🤖", "name": "OFENIX", "text": "KASSE VERRIEGELT. CODE STEHT AUF MEINEM ZETTEL. PIEP."}, {"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Typisch Ofenix! Ohne Kasse können wir nichts verkaufen. Es ist schon 17:40 Uhr!"}], "task": "Rechnet die drei Aufgaben. Lest dann den Zettel von OFENIX. Er sagt euch, welche Ziffern ihr braucht. Stellt den Code am Drehschloss der Kasse ein.", "tip": "Die Einerziffer ist die letzte Ziffer vor dem Komma. Die Zehnerziffer steht direkt davor. Und „von“ heißt „mal“.", "okSfx": "kaching", "after": [{"who": "screen", "av": "🤖", "name": "OFENIX", "text": "KASSE OFFEN. SYSTEM REPARIERT. FROHE WEIHNACHTEN. PIEP PIEP."}], "ans": 193354810}], "finaleTitle": "Gerade noch rechtzeitig!", "climax": [{"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Es ist 17:55 Uhr. Schnell, wir tragen die Bleche zum Weihnachtsmarkt!"}, {"who": "eugine", "text": "Auf dem letzten Blech liegt eine Karte von OFENIX. Er hat in Bilderschrift geschrieben. Könnt ihr sie lesen?"}], "boxCode": "180", "boxTitle": "Oma Zimtsterns Plätzchendose", "boxText": "Oma Zimtstern hat eine Dose für euch gefüllt. Hier ist euer letzter Code. Merkt ihn euch gut! Fragt jetzt Herrn Rieger nach der Box. Dann öffnet ihr das Zahlenschloss mit diesem Code.", "rebusTitle": "OFENIX schreibt", "rebus": [[{"e": "🐝", "n": 5, "del": [4, 5], "sub": {"1": "D"}}], [{"e": "🍪", "n": 4, "del": [], "sub": {}}, {"t": "E"}], [{"e": "🧒", "n": 4, "del": [], "sub": {"1": "S"}}], [{"t": "GER"}, {"e": "🛏️", "n": 4, "del": [1], "sub": {}}, {"t": "ET"}]], "sentence": "Die Kekse sind gerettet!", "ending": [{"who": "char", "av": "👵", "name": "Oma Zimtstern", "text": "Um Punkt 18 Uhr öffnet unser Stand. Die Leute stehen Schlange bis zum Karussell. Ohne euch hätte es dieses Jahr keine Plätzchen gegeben. Hier ist für jeden eine Tüte Zimtsterne!"}, {"who": "eugine", "text": "Frohe Weihnachten, ihr Bäckerprofis!"}], "sentenceHash": 364598794};
+// Code für die echte Schatzkiste am Ende. Eigenen Code zwischen die Anführungszeichen schreiben, z. B. '472':
+const KISTENCODE_EIGENER='';
+const KISTENCODE=(KISTENCODE_EIGENER||R.boxCode);
+const ANSICHT=false;
+const PIN='2580';
+const N=R.doors.length;
+const FEATHER='<svg class="feather" viewBox="0 0 40 100"><path d="M20 4 C34 20 38 50 22 80 L20 96 L18 80 C2 50 6 20 20 4 Z" fill="#d9a066" stroke="#fff" stroke-width="3"/></svg>';
+let S={room:0,feathers:3,start:null,end:null,tips:{},cool:0,music:true,sfx:true,revealed:false};
+let preview=false;
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+function save(){if(preview)return;try{localStorage.setItem(R.key,JSON.stringify(S))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem(R.key));if(x&&typeof x.room==='number')S=Object.assign(S,x)}catch(e){}}
+function hsh(s){let x=5381;for(const ch of s){x=(((x*33)^ch.charCodeAt(0))>>>0)}return x}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ================= Audio (alles synthetisch, offline) ================= */
+let AC=null,musicGain,sfxGain,musicTimer=null,NB=null;
+function audio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)();const m=AC.createGain();m.gain.value=0.9;m.connect(AC.destination);
+ musicGain=AC.createGain();musicGain.gain.value=S.music?0.11:0;musicGain.connect(m);sfxGain=AC.createGain();sfxGain.gain.value=S.sfx?0.55:0;sfxGain.connect(m)}catch(e){AC=null}}
+function osc(f,t0,d,type,v,dest,att,f2){if(!AC)return;type=type||'sine';v=v||0.3;dest=dest||sfxGain;att=att||0.01;
+ const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+ g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v,t0+att);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(g);g.connect(dest);o.start(t0);o.stop(t0+d+0.05)}
+function nbuf(){if(NB)return NB;NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return NB}
+function noise(t0,d,ft,f,v,f2,q){if(!AC)return;const s=AC.createBufferSource();s.buffer=nbuf();s.loop=true;const fl=AC.createBiquadFilter();fl.type=ft||'bandpass';fl.frequency.setValueAtTime(f||1000,t0);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t0+d);fl.Q.value=q||1;
+ const g=AC.createGain();g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(v||0.2,t0+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t0+d);s.connect(fl);fl.connect(g);g.connect(sfxGain);s.start(t0);s.stop(t0+d+0.05)}
+const mf=m=>440*Math.pow(2,(m-69)/12);
+const SFX={
+ click(){const t=AC.currentTime;osc(1500,t,0.035,'square',0.06)},
+ tick(){const t=AC.currentTime;osc(2200,t,0.02,'square',0.05)},
+ ok(){const t=AC.currentTime;[72,76,79,84].forEach((m,i)=>osc(mf(m),t+i*0.09,0.4,'triangle',0.25))},
+ wrong(){const t=AC.currentTime;osc(170,t,0.45,'sawtooth',0.14,null,0.01,90)},
+ door(){const t=AC.currentTime;osc(90,t,1.0,'sawtooth',0.06,null,0.08,150);osc(140,t+0.3,0.7,'sawtooth',0.04,null,0.05,110);noise(t,1.0,'lowpass',350,0.12,1400)},
+ hoot(){const t=AC.currentTime;osc(440,t,0.3,'sine',0.28,null,0.04,380);osc(440,t+0.42,0.5,'sine',0.28,null,0.04,370)},
+ bell(){const t=AC.currentTime;osc(1320,t,1.8,'sine',0.25);osc(2640,t,1.1,'sine',0.08);osc(3960,t,0.6,'sine',0.04)},
+ oven(){const t=AC.currentTime;noise(t,3.4,'lowpass',260,0.14);for(let i=0;i<7;i++)osc(2100,t+i*0.48,0.025,'square',0.05);setTimeout(()=>sfx('bell'),3400)},
+ mixer(){const t=AC.currentTime;osc(70,t,2.0,'sawtooth',0.07,null,0.15,100);noise(t,2.0,'bandpass',700,0.07)},
+ jingle(){const t=AC.currentTime;for(let i=0;i<10;i++){const tt=t+i*0.11+Math.random()*0.03;noise(tt,0.16,'highpass',5200,0.14);osc(2600+Math.random()*1400,tt,0.18,'sine',0.035)}},
+ whoosh(){const t=AC.currentTime;noise(t,1.8,'bandpass',250,0.3,4500,2)},
+ sparkle(){const t=AC.currentTime;[0,4,7,12,16,19,24].forEach((s,i)=>osc(mf(84+s),t+i*0.055,0.35,'sine',0.07))},
+ kaching(){const t=AC.currentTime;noise(t,0.12,'highpass',3000,0.2);osc(2093,t+0.08,1.0,'sine',0.2);osc(2637,t+0.13,1.0,'sine',0.15)},
+ beep(){const t=AC.currentTime;osc(880,t,0.09,'square',0.05);osc(1320,t+0.12,0.09,'square',0.05)},
+ paper(){const t=AC.currentTime;noise(t,0.22,'highpass',2600,0.12);noise(t+0.12,0.15,'highpass',3600,0.08)},
+ bzz(){const t=AC.currentTime;osc(110,t,0.45,'square',0.05);osc(1760,t+0.45,0.25,'sine',0.12)},
+ caw(){const t=AC.currentTime;[0,0.32].forEach(d=>{noise(t+d,0.22,'bandpass',950,0.3,600,4);osc(320,t+d,0.22,'sawtooth',0.05,null,0.01,240)})},
+ munch(){const t=AC.currentTime;for(let i=0;i<5;i++)noise(t+i*0.16,0.09,'bandpass',500+Math.random()*400,0.25)},
+ plop(){const t=AC.currentTime;osc(600,t,0.12,'sine',0.2,null,0.005,1400)},
+ fanfare(){const t=AC.currentTime;[[60,64,67],[65,69,72],[67,71,74],[72,76,79]].forEach((c,i)=>c.forEach(m=>osc(mf(m),t+i*0.24,i==3?1.6:0.32,'triangle',0.12)))}
+};
+function sfx(n){audio();if(!AC||!S.sfx)return;try{if(AC.state==='suspended')AC.resume();SFX[n]()}catch(e){}}
+let tracks=[];
+function startMusic(){audio();if(!AC||musicTimer)return;if(AC.state==='suspended')AC.resume();const beat=60/R.music.bpm;
+ tracks=R.music.tracks.map(tr=>({tr,i:0,next:AC.currentTime+0.15}));
+ musicTimer=setInterval(()=>{if(!AC)return;tracks.forEach(T=>{while(T.next<AC.currentTime+0.7){const [m,b]=T.tr.notes[T.i];
+  if(m>0){osc(mf(m),T.next,Math.max(0.12,b*beat*0.9),T.tr.wave,T.tr.vol,musicGain,0.02);if(T.tr.bell)osc(mf(m+12),T.next,b*beat*0.5,'sine',T.tr.vol*0.3,musicGain,0.005)}
+  T.next+=b*beat;T.i=(T.i+1)%T.tr.notes.length}})},150)}
+function setAudio(){if(musicGain)musicGain.gain.value=S.music?0.11:0;if(sfxGain)sfxGain.gain.value=S.sfx?0.55:0;
+ $('#bm').classList.toggle('off',!S.music);$('#bs').classList.toggle('off',!S.sfx)}
+$('#bm').onclick=()=>{S.music=!S.music;save();audio();startMusic();setAudio()};
+$('#bs').onclick=()=>{S.sfx=!S.sfx;save();audio();setAudio();sfx('click')};
+document.addEventListener('pointerdown',()=>{if(S.room>0){audio();startMusic()}},{once:false});
+
+/* ================= Schnee ================= */
+(function(){const c=$('#snow');if(!R.snow){c.remove();return}const x=c.getContext('2d');let W,H,F=[];
+ const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight};rs();addEventListener('resize',rs);
+ for(let i=0;i<70;i++)F.push({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*3,s:0.3+Math.random()*0.9,w:Math.random()*6});
+ window.snowBurst=()=>{for(let i=0;i<120;i++)F.push({x:Math.random()*W,y:-Math.random()*H,r:2+Math.random()*4,s:1+Math.random()*2,w:Math.random()*6,t:1})};
+ (function fr(){x.clearRect(0,0,W,H);x.fillStyle=R.snowColor||'rgba(255,255,255,.85)';F.forEach(f=>{f.y+=f.s;f.w+=0.02;f.x+=Math.sin(f.w)*0.4;if(f.y>H){if(f.t){f.dead=1}else{f.y=-5;f.x=Math.random()*W}}x.beginPath();x.arc(f.x,f.y,f.r,0,7);x.fill()});F=F.filter(f=>!f.dead);requestAnimationFrame(fr)})();
+})();
+
+/* ================= Rahmen ================= */
+$('#owlbtn').innerHTML=R.owl;
+function bar(){let d='';for(let i=1;i<=N;i++)d+=`<div class="door ${S.room>i?'done':''} ${S.room===i?'cur':''}">${S.room>i?'✓':i}</div>`;
+ $('#doors').innerHTML=d;$('#feathers').innerHTML=FEATHER.repeat(S.feathers);setAudio()}
+function tick(){if(!S.start){$('#timer').textContent='40:00';return}const end=S.end||Date.now();let left=40*60-Math.floor((end-S.start)/1000);
+ const late=left<0,a=Math.abs(left);$('#timer').textContent=(late?'+':'')+String(Math.floor(a/60)).padStart(2,'0')+':'+String(a%60).padStart(2,'0');$('#timer').classList.toggle('late',late)}
+setInterval(tick,1000);
+function modal(h){$('#mcard').innerHTML=h;$('#modal').style.display='flex'}
+function closeModal(){$('#modal').style.display='none'}
+function say(b){
+ if(b.who==='eugine')return `<div class="say"><div class="av">${R.owl}<small>Eugine</small></div><div class="bubble">${b.text}</div></div>`;
+ if(b.who==='note')return `<div class="say"><div class="av">${b.av||'✉️'}<small>${b.name||''}</small></div><div class="note">${b.text}${b.sig?`<div class="sig">${b.sig}</div>`:''}</div></div>`;
+ if(b.who==='screen')return `<div class="say"><div class="av">${b.av||'🤖'}<small>${b.name||''}</small></div><div class="screen">${b.text}</div></div>`;
+ return `<div class="say"><div class="av">${b.av}<small>${b.name}</small></div><div class="bubble">${b.text}</div></div>`}
+const says=a=>(a||[]).map(say).join('');
+const answerRow=ph=>`<div class="answer"><input id="inp" placeholder="${ph||'Lösungswort'}" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="chk">Prüfen</button></div><div class="msg" id="msg"></div>`;
+const checkRow=t=>`<div class="answer"><button id="chk" style="flex:1">${t}</button></div><div class="msg" id="msg"></div>`;
+const tipBtn=()=>`<div style="margin-top:14px"><button class="sec" id="tip">🦉 Eugine um einen Tipp bitten (1 Feder)</button></div>`;
+function bindText(){const go=()=>check($('#inp').value.trim().toUpperCase().replace(/\s+/g,''));$('#chk').onclick=go;$('#inp').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}
+function bindTip(){const b=$('#tip');if(!b)return;const r=S.room;
+ if(S.tips[r])b.textContent='🦉 Eugines Tipp nochmal lesen';else if(S.feathers<=0){b.disabled=true;b.textContent='Keine Federn mehr'}
+ b.onclick=()=>{if(!S.tips[r]){modal(`<h2>Einen Tipp holen?</h2><p>Das kostet eine Eulen-Feder. Ihr habt noch ${S.feathers}.</p><div class="row"><button id="yes">Ja, bitte</button><button class="sec" onclick="closeModal()">Nein, wir schaffen das</button></div>`);
+  $('#yes').onclick=()=>{S.feathers--;S.tips[r]=1;save();bar();showTip(r);bindTip()}}else showTip(r)}}
+function showTip(r){sfx('hoot');modal(say({who:'eugine',text:'<b>Eugine flüstert:</b><br>'+R.doors[r-1].tip})+'<div style="text-align:right;margin-top:12px"><button onclick="closeModal()">Danke, Eugine!</button></div>')}
+function check(v){const msg=$('#msg');
+ if(Date.now()<S.cool){msg.className='msg bad';msg.textContent='Das Schloss ist kurz gesperrt. Wartet noch '+Math.ceil((S.cool-Date.now())/1000)+' Sekunden.';return}
+ if(hsh(v)===R.doors[S.room-1].ans){msg.className='msg good';msg.textContent='Richtig!';sfx('ok');const d=R.doors[S.room-1];if(d.okSfx)setTimeout(()=>sfx(d.okSfx),350);
+  const after=()=>{sfx('door');modal(says(d.after)+`<div style="text-align:right;margin-top:12px"><button id="nx">${S.room<N?'Weiter zur nächsten Tür ➜':'Weiter ➜'}</button></div>`);$('#nx').onclick=()=>{closeModal();next()}};
+  setTimeout(after,d.delay||1100)}
+ else{S.cool=Date.now()+(S.room>=4?15000:8000);save();sfx('wrong');msg.className='msg bad';msg.textContent='Das passt noch nicht. Prüft eure Rechnungen. Das Schloss ist ein paar Sekunden gesperrt.';
+  const c=$('#main .card:last-child');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake')}}
+function next(){S.room++;S.cool=0;if(S.room===N+1)S.end=Date.now();save();render()}
+
+/* ================= Bausteine ================= */
+function dialLock(n){return `<div class="dial">${Array.from({length:n},(_,i)=>`<div class="dcol"><button class="sec" data-d="${i}" data-s="1">▲</button><div class="dnum" id="dn${i}">0</div><button class="sec" data-d="${i}" data-s="-1">▼</button></div>`).join('')}</div>`}
+let dialV=[];
+function bindDial(n){dialV=Array(n).fill(0);$$('.dcol button').forEach(b=>b.onclick=()=>{const i=+b.dataset.d;dialV[i]=(dialV[i]+ +b.dataset.s+10)%10;$('#dn'+i).textContent=dialV[i];sfx('tick')});
+ $('#chk').onclick=()=>check(dialV.join(''))}
+function holdRepeat(el,fn){let t1,t2;const stop=()=>{clearTimeout(t1);clearInterval(t2)};
+ el.onpointerdown=e=>{e.preventDefault();fn();t1=setTimeout(()=>{t2=setInterval(fn,150)},400)};el.onpointerup=stop;el.onpointerleave=stop;el.onpointercancel=stop;el.oncontextmenu=e=>e.preventDefault()}
+function angleOf(svg,e){const r=svg.getBoundingClientRect();return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI}
+const AL='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+
+/* ================= Türtypen ================= */
+const T={};
+T.caesar={html:d=>`<div class="row" style="justify-content:space-around">${d.pre.map((p,i)=>`<div class="item tx">${'abc'[i]}) ${p}</div>`).join('')}</div>
+<div class="row" style="justify-content:center;gap:24px"><svg id="wheel" viewBox="-170 -170 340 340" style="width:330px;height:330px;max-width:88vw;touch-action:none;user-select:none;-webkit-user-select:none"></svg>
+<div style="text-align:center"><div>Geheimwort:</div><div style="font-size:34px;font-weight:bold;letter-spacing:12px;color:var(--red);font-family:monospace">${d.cipher}</div>
+<div style="margin:14px 0 6px">Drehung: <span id="shv" class="big">0</span></div><div class="row" style="justify-content:center"><button class="sec" id="rl">◀ zurück</button><button id="rr">weiter ▶</button></div></div></div>`+answerRow('Das echte Wort'),
+ bind:d=>{let rot=0;let o='<circle r="166" fill="#fff4dc" stroke="#3b2414" stroke-width="4"/>';
+  for(let i=0;i<26;i++){const a=2*Math.PI*i/26-Math.PI/2,x=144*Math.cos(a),y=144*Math.sin(a);o+=`<text x="${x.toFixed(1)}" y="${(y+8).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="bold" fill="#3b2414" transform="rotate(${(360*i/26).toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})">${AL[i]}</text>`}
+  o+='<g id="inner" style="cursor:grab"><circle r="112" fill="#e8f1f6" stroke="#2f6f8f" stroke-width="4"/>';
+  for(let i=0;i<26;i++){const a=2*Math.PI*i/26-Math.PI/2,x=90*Math.cos(a),y=90*Math.sin(a);o+=`<text x="${x.toFixed(1)}" y="${(y+7).toFixed(1)}" text-anchor="middle" font-size="19" fill="#2f6f8f" transform="rotate(${(360*i/26).toFixed(2)} ${x.toFixed(1)} ${y.toFixed(1)})">${AL[i]}</text>`}
+  o+='<polygon points="0,-112 -7,-100 7,-100" fill="#c0392b"/></g><circle r="52" fill="#fff" stroke="#2f6f8f" stroke-width="2"/><text id="shn" y="9" text-anchor="middle" font-size="26" font-weight="bold" fill="#2f6f8f">0</text>';
+  const svg=$('#wheel');svg.innerHTML=o;let last=0;
+  const set=deg=>{rot=deg;const st=360/26;const s=((Math.round(deg/st)%26)+26)%26;$('#inner').setAttribute('transform',`rotate(${deg.toFixed(2)})`);$('#shn').textContent=s;$('#shv').textContent=s;if(s!==last){last=s;sfx('tick')}};
+  let drag=null;svg.onpointerdown=e=>{drag={a:angleOf(svg,e),r:rot};try{svg.setPointerCapture(e.pointerId)}catch(_){}};
+  svg.onpointermove=e=>{if(drag)set(drag.r+angleOf(svg,e)-drag.a)};
+  const up=()=>{if(!drag)return;drag=null;set(Math.round(rot/(360/26))*(360/26))};svg.onpointerup=up;svg.onpointercancel=up;
+  const step=k=>()=>set((Math.round(rot/(360/26))+k)*(360/26));holdRepeat($('#rr'),step(1));holdRepeat($('#rl'),step(-1));window._wheelSet=set;bindText()}};
+T.morse={html:d=>{const M={A:'·−',B:'−···',C:'−·−·',D:'−··',E:'·',F:'··−·',G:'−−·',H:'····',I:'··',J:'·−−−',K:'−·−',L:'·−··',M:'−−',N:'−·',O:'−−−',P:'·−−·',Q:'−−·−',R:'·−·',S:'···',T:'−',U:'··−',V:'···−',W:'·−−',X:'−··−',Y:'−·−−',Z:'−−··'};
+ let mt='<table class="mt"><tr>';Object.entries(M).forEach(([k,v],i)=>{mt+=`<td><b>${k}</b> ${v}</td>`;if(i%7==6)mt+='</tr><tr>'});mt+='</tr></table>';
+ return `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px">${d.groups.map((g,gi)=>`<div class="box2"><b>Buchstabe ${gi+1}</b>${g.map((p,i)=>`<div class="item">${p[0]} <button class="tog" data-g="${gi}" data-i="${i}" data-v="<">&lt;</button><button class="tog" data-g="${gi}" data-i="${i}" data-v=">">&gt;</button> ${p[1]} <span style="margin-left:auto">→</span><span class="sym" id="s${gi}_${i}"></span></div>`).join('')}</div>`).join('')}</div><h2>Morse-Tabelle</h2>${mt}`+answerRow('Das Wort')},
+ bind:d=>{$$('.tog').forEach(b=>b.onclick=()=>{b.parentNode.querySelectorAll('.tog').forEach(x=>x.classList.toggle('on',x===b));$('#s'+b.dataset.g+'_'+b.dataset.i).textContent=b.dataset.v==='<'?'·':'−';sfx('click')});bindText()}};
+T.coords={html:d=>{let g=`<table class="grid ${d.map?'map':''}"><tr><th></th>`+d.grid[0].split('').map((_,i)=>`<th class="cx">${i+1}</th>`).join('')+'</tr>';
+ d.grid.forEach((r,y)=>{g+=`<tr><th class="cy">${y+1}</th>`+[...r].map(c=>`<td>${c}</td>`).join('')+'</tr>'});g+='</table>';
+ return `<div class="row" style="align-items:flex-start;gap:24px"><div style="flex:1;min-width:280px">${d.tasks.map((q,i)=>`<div class="item tx">${'abcdef'[i]}) ${q}</div>`).join('')}</div><div>${g}</div></div>`+answerRow('Das Wort')},
+ bind:d=>{$$('.grid td').forEach(td=>td.onclick=()=>{td.classList.toggle('sel');sfx('click')});bindText()}};
+T.colors={html:d=>`<div class="row" style="justify-content:space-around">${d.fracs.map((f,i)=>`<div class="item tx" style="font-size:24px">${i+1}. ${f}</div>`).join('')}</div>
+<h2>Farbtabelle</h2><div class="legend">${d.colors.map(c=>`<div><span class="dot" style="background:${c[1]}"></span><br>${c[2]}</div>`).join('')}</div>
+<h2>Das Schloss</h2><div class="slots">${'<div class="slot"></div>'.repeat(d.fracs.length)}</div>
+<div class="row">${d.colors.map(c=>`<button class="cbtn" data-c="${c[0]}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join('')}<button class="sec" id="clr">Löschen</button></div>`+checkRow('Schloss prüfen'),
+ bind:d=>{let sl=[];const paint=()=>$$('.slot').forEach((s,i)=>{const c=d.colors.find(c=>c[0]===sl[i]);s.style.background=c?c[1]:'#fafafa';s.style.borderStyle=c?'solid':'dashed'});
+  $$('.cbtn').forEach(b=>b.onclick=()=>{if(sl.length<d.fracs.length){sl.push(b.dataset.c);paint();sfx('plop')}});$('#clr').onclick=()=>{sl=[];paint()};
+  $('#chk').onclick=()=>{if(sl.length<d.fracs.length){$('#msg').className='msg bad';$('#msg').textContent='Stellt erst alle Farben ein.';return}check(sl.join('|'))}}};
+T.lamps={html:d=>d.tasks.map((q,r)=>`<div class="lrow"><div class="q"><b>${'abcd'[r]})</b> ${q}</div><div class="lamps">${[8,4,2,1].map((w,i)=>`<div class="lw"><button class="lampb" data-r="${r}" data-i="${i}"></button><br>${w}</div>`).join('')}</div></div>`).join('')+checkRow('Lampen prüfen'),
+ bind:d=>{const L=d.tasks.map(()=>[0,0,0,0]);$$('.lampb').forEach(b=>b.onclick=()=>{const r=+b.dataset.r,i=+b.dataset.i;L[r][i]^=1;b.classList.toggle('on',!!L[r][i]);sfx('click')});
+  $('#chk').onclick=()=>check(L.map(l=>l[0]*8+l[1]*4+l[2]*2+l[3]).join('-'))}};
+T.wall={html:d=>`<div class="wall">${d.wall.map(row=>`<div class="wrow">${row.map(c=>`<div class="brick">${c.v!==null?c.v:'<input inputmode="decimal">'}${c.star?`<span class="star">⭐${c.star}</span>`:''}</div>`).join('')}</div>`).join('')}</div>
+<div class="task">${d.lockText}</div>${dialLock(3)}`+checkRow('Drehschloss öffnen'),bind:d=>bindDial(3)};
+T.numberline={html:d=>{const n=d.markers.length,W=900,x0=40,x1=W-40;const X=i=>x0+(x1-x0)*i/(n-1);
+ let s=`<svg viewBox="0 0 ${W} 170" style="width:100%;min-width:760px"><line x1="${x0}" y1="110" x2="${x1}" y2="110" stroke="#333" stroke-width="4"/>`;
+ d.markers.forEach((m,i)=>{const x=X(i);s+=`<line x1="${x}" y1="${m[1]?96:102}" x2="${x}" y2="${m[1]?124:118}" stroke="#333" stroke-width="${m[1]?4:2}"/>`;
+  if(m[1])s+=`<text x="${x}" y="150" text-anchor="middle" font-size="20" font-weight="bold">${m[1]}</text>`;
+  if(m[0])s+=`<g class="nlm" style="cursor:pointer"><rect x="${x-17}" y="40" width="34" height="40" rx="7" fill="#fff" stroke="#888" stroke-width="2"/><text x="${x}" y="69" text-anchor="middle" font-size="22" font-weight="bold" fill="#3b2414">${m[0]}</text><line x1="${x}" y1="80" x2="${x}" y2="96" stroke="#888" stroke-width="2"/></g>`});
+ s+=`<text x="${x1+6}" y="150" font-size="18">${d.unit||''}</text></svg>`;
+ return `<div class="row" style="justify-content:space-around">${d.tasks.map((q,i)=>`<div class="item tx">${q}</div>`).join('')}</div><div class="nl">${s}</div>`+answerRow('Das Wort')},
+ bind:d=>{$$('.nlm').forEach(g=>g.onclick=()=>{const r=g.querySelector('rect');r.setAttribute('fill',r.getAttribute('fill')==='#fff'?'#ffe08a':'#fff');sfx('click')});bindText()}};
+T.table={html:d=>`${d.tasks.map((q,i)=>`<div class="item tx">${'abcdef'[i]}) ${q}</div>`).join('')}
+<h2>${d.tableTitle||'Geheimtabelle'}</h2><div style="overflow-x:auto"><table style="border-collapse:collapse"><tr>${d.table.map(c=>`<td style="border:2px solid #555;padding:6px 12px;text-align:center;font-size:21px;background:#fff">${c[0]}<br><b style="color:var(--title)">${c[1]}</b></td>`).join('')}</tr></table></div>`+answerRow('Das Wort'),bind:d=>bindText()};
+T.order={html:d=>`<div class="ordc">${d.cards.map((c,i)=>`<button class="oc" data-i="${i}"><div class="n"></div><div class="v">${c[0]}</div><div class="l">${c[1]}</div></button>`).join('')}</div>
+<div class="row" style="margin-top:10px"><div class="slots" id="osl">${'<div class="lslot"></div>'.repeat(d.cards.length)}</div><button class="sec" id="ores">Neu sortieren</button></div>`+answerRow('Das Wort'),
+ bind:d=>{let ord=[];const paint=()=>{$$('#osl .lslot').forEach((s,i)=>s.textContent=ord[i]!==undefined?d.cards[ord[i]][1]:'');$$('.oc').forEach(b=>{const k=ord.indexOf(+b.dataset.i);b.classList.toggle('used',k>=0);b.querySelector('.n').textContent=k>=0?(k+1)+'.':''})};
+  $$('.oc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(ord.includes(i))return;ord.push(i);paint();sfx('plop');if(ord.length===d.cards.length&&d.fullSfx)sfx(d.fullSfx)});$('#ores').onclick=()=>{ord=[];paint()};bindText()}};
+T.knobs={html:d=>`${d.tasks.map(q=>`<div class="item tx">${q}</div>`).join('')}
+<div class="oven" id="oven"><div class="win" id="ovw">${d.icon||'🍪'}</div><div class="knobs">${d.knobs.map((k,i)=>`<div class="knob"><div style="font-weight:bold">${k.label}</div><svg viewBox="-100 -100 200 200" data-k="${i}"></svg><div class="row" style="justify-content:center"><button class="sec" data-kb="${i}" data-s="-1">−</button><span class="kval" id="kv${i}"></span><button class="sec" data-kb="${i}" data-s="1">+</button></div></div>`).join('')}</div></div>`+checkRow(d.checkText||'Einschalten'),
+ bind:d=>{const V=d.knobs.map(k=>k.min);const A0=-135,A1=135;
+  const draw=i=>{const k=d.knobs[i],svg=$(`svg[data-k="${i}"]`);const f=(V[i]-k.min)/(k.max-k.min),a=A0+f*(A1-A0);let o='<circle r="92" fill="#ddd" stroke="#555" stroke-width="4"/>';
+   const steps=(k.max-k.min)/k.major;for(let j=0;j<=steps;j++){const aa=(A0+j/steps*(A1-A0)-90)*Math.PI/180;o+=`<line x1="${(78*Math.cos(aa)).toFixed(1)}" y1="${(78*Math.sin(aa)).toFixed(1)}" x2="${(90*Math.cos(aa)).toFixed(1)}" y2="${(90*Math.sin(aa)).toFixed(1)}" stroke="#333" stroke-width="3"/><text x="${(62*Math.cos(aa)).toFixed(1)}" y="${(62*Math.sin(aa)+5).toFixed(1)}" text-anchor="middle" font-size="13" fill="#333">${k.min+j*k.major}</text>`}
+   o+=`<g transform="rotate(${a.toFixed(1)})"><circle r="40" fill="#444"/><rect x="-5" y="-46" width="10" height="40" rx="4" fill="#f2a33a"/></g>`;svg.innerHTML=o;$('#kv'+i).textContent=V[i]+' '+k.unit};
+  const setV=(i,v)=>{const k=d.knobs[i];v=Math.round((v-k.min)/k.step)*k.step+k.min;v=Math.max(k.min,Math.min(k.max,v));if(v!==V[i]){V[i]=v;sfx('tick')}draw(i)};
+  d.knobs.forEach((k,i)=>{draw(i);const svg=$(`svg[data-k="${i}"]`);let dr=false;
+   const mv=e=>{let a=angleOf(svg,e)+90;if(a>180)a-=360;a=Math.max(A0,Math.min(A1,a));setV(i,k.min+(a-A0)/(A1-A0)*(k.max-k.min))};
+   svg.onpointerdown=e=>{dr=true;try{svg.setPointerCapture(e.pointerId)}catch(_){};mv(e)};svg.onpointermove=e=>{if(dr)mv(e)};svg.onpointerup=()=>dr=false;svg.onpointercancel=()=>dr=false});
+  $$('button[data-kb]').forEach(b=>holdRepeat(b,()=>{const i=+b.dataset.kb;setV(i,V[i]+ +b.dataset.s*d.knobs[i].step)}));
+  window._knobSet=(i,v)=>setV(i,v);
+  $('#chk').onclick=()=>{if(hsh(V.join('|'))===R.doors[S.room-1].ans&&Date.now()>=S.cool){$('#oven').classList.add('hot');$('#ovw').textContent='🔥'+(d.icon||'🍪')+'🔥'}check(V.join('|'))}}};
+T.pixel={html:d=>{let t='<table class="px" style="border-collapse:collapse;margin:0 auto">';d.cells.forEach((c,i)=>{if(i%d.cols==0)t+='<tr>';t+=`<td data-i="${i}">${c}</td>`;if(i%d.cols==d.cols-1)t+='</tr>'});t+='</table>';
+ return t+`<div class="row" style="justify-content:center;margin-top:8px"><button class="sec" id="pxr">Alles löschen</button></div><div class="msg" id="msg"></div>`},
+ bind:d=>{let done=false;const val=()=>$$('.px td').filter(x=>x.classList.contains('on')).map(x=>x.dataset.i).join(',');
+  $$('.px td').forEach(td=>td.onclick=()=>{if(done)return;td.classList.toggle('on');sfx(td.classList.contains('on')?'sparkle':'click');const v=val();if(hsh(v)===R.doors[S.room-1].ans){done=true;S.cool=0;check(v)}});
+  $('#pxr').onclick=()=>{if(!done)$$('.px td').forEach(td=>td.classList.remove('on'))}}};
+T.mirror={html:d=>`${d.tasks.map((q,i)=>`<div class="item tx">${'abcd'[i]}) ${q}</div>`).join('')}
+<h2>${d.noteTitle}</h2><div class="mirror" id="mir">${d.note}</div>${dialLock(3)}`+checkRow('Drehschloss öffnen'),
+ bind:d=>bindDial(3)};
+T.path={html:d=>{const ids=Object.keys(d.fields);return `<div class="pathg">${ids.map(id=>{const f=d.fields[id];return `<div class="pf" id="pf${id}"><div class="h"><span>Feld ${id}${id===d.start?' 🚩':''}</span><span style="font-size:24px">${f.letter}</span></div><div style="font-size:20px;margin:6px 0">${f.task}</div><div>${f.opts.map(o=>`<button class="sec" data-f="${id}" data-t="${o[1]}">${o[0]}</button>`).join('')}</div></div>`}).join('')}</div>
+<div class="row" style="margin-top:10px"><b>Euer Weg:</b><span id="trail" style="font-size:26px;font-weight:bold;letter-spacing:4px;color:var(--red)"></span><button class="sec" id="pres">Zurück zum Start</button></div><div id="pmsg" class="msg"></div>`+answerRow('Das Futter')},
+ bind:d=>{let cur=d.start,vis=[d.start];const paint=()=>{Object.keys(d.fields).forEach(id=>{const e=$('#pf'+id);e.classList.toggle('cur',id===cur);e.classList.toggle('vis',vis.includes(id)&&id!==cur);e.querySelectorAll('button').forEach(b=>b.disabled=id!==cur)});$('#trail').textContent=vis.map(v=>d.fields[v].letter).join('')};
+  $$('.pf button').forEach(b=>b.onclick=()=>{const t=b.dataset.t;sfx('click');if(t==='ZIEL'){cur=null;paint();$('#pmsg').className='msg good';$('#pmsg').textContent='Ziel erreicht! Lest die Buchstaben eures Weges.';sfx('munch');return}
+   if(vis.includes(t)){$('#pmsg').className='msg bad';$('#pmsg').textContent='Hier wart ihr schon. Da stimmt etwas nicht. Geht zurück zum Start.';sfx('wrong');return}cur=t;vis.push(t);$('#pmsg').textContent='';paint()});
+  $('#pres').onclick=()=>{cur=d.start;vis=[d.start];$('#pmsg').textContent='';paint()};paint();bindText()}};
+T.truefalse={html:d=>d.items.map((it,i)=>`<div class="tf"><span class="s">${i+1}. ${it[0]}</span><button class="tog" data-i="${i}" data-v="w">wahr</button><button class="tog" data-i="${i}" data-v="f">falsch</button><span class="lslot" id="tf${i}" style="width:46px;height:50px"></span></div>`).join('')+answerRow('Das Wort'),
+ bind:d=>{$$('.tog').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;b.parentNode.querySelectorAll('.tog').forEach(x=>x.classList.toggle('on',x===b));$('#tf'+i).textContent=b.dataset.v==='w'?d.items[i][1]:d.items[i][2];sfx('click')});bindText()}};
+T.pigpen={html:d=>`${d.tasks.map((q,i)=>`<div class="item tx">${'abcd'[i]}) ${q}</div>`).join('')}
+<h2>Zeichentabelle</h2><div style="overflow-x:auto"><table style="border-collapse:collapse"><tr>${d.table.map(c=>`<td style="border:2px solid #555;padding:6px 10px;text-align:center;font-size:20px;background:#fff">${c[0]}<br>${c[1]}</td>`).join('')}</tr></table></div>
+<h2>Schlüssel zur Wichtelschrift</h2><div class="task">Jeder Buchstabe steht in einem Feld. Das Zeichen zeigt die Linien um sein Feld. Ein Punkt bedeutet: Der Buchstabe steht im Gitter mit Punkten. Beispiel: ${d.exA} ist A und ${d.exJ} ist J.</div><div style="text-align:center;background:#fff;padding:8px;border-radius:12px">${d.key}</div>`+answerRow('Das Wort'),bind:d=>bindText()};
+T.cables={html:d=>`<div class="cab"><div><b>Kabel</b>${d.left.map((q,i)=>`<button class="plug" data-l="${i}"><span class="pd" id="ld${i}"></span><span>${i+1}. ${q}</span></button>`).join('')}</div>
+<div><b>Buchsen</b>${d.right.map((r,i)=>`<button class="plug" data-r="${i}"><span class="pd" id="rd${i}"></span><span>${r[0]}</span><span class="lt">${r[1]}</span></button>`).join('')}</div></div>
+<div class="row"><b>Kabel 1 bis ${d.left.length}:</b><div class="slots" id="csl">${'<div class="lslot"></div>'.repeat(d.left.length)}</div><button class="sec" id="cres">Alle Kabel lösen</button></div>`+answerRow('Das Wort'),
+ bind:d=>{const COL=['#e74c3c','#3498db','#27ae60','#f1c40f','#8e44ad','#e67e22'];let selL=null,con={};
+  const paint=()=>{$$('.plug[data-l]').forEach(b=>{const i=+b.dataset.l;b.classList.toggle('sel',selL===i);$('#ld'+i).style.background=con[i]!==undefined?COL[i]:'#fff'});
+   $$('.plug[data-r]').forEach(b=>{const r=+b.dataset.r;const l=Object.keys(con).find(k=>con[k]===r);$('#rd'+r).style.background=l!==undefined?COL[l]:'#fff'});
+   const full=Object.keys(con).length===d.left.length;$$('#csl .lslot').forEach((s,i)=>s.textContent=full&&con[i]!==undefined?d.right[con[i]][1]:'')};
+  $$('.plug[data-l]').forEach(b=>b.onclick=()=>{selL=+b.dataset.l;delete con[selL];paint();sfx('click')});
+  $$('.plug[data-r]').forEach(b=>b.onclick=()=>{if(selL===null)return;const r=+b.dataset.r;Object.keys(con).forEach(k=>{if(con[k]===r)delete con[k]});con[selL]=r;selL=null;paint();sfx('bzz')});
+  $('#cres').onclick=()=>{con={};selL=null;paint()};paint();bindText()}};
+T.clock={html:d=>`${d.tasks.map(q=>`<div class="item tx">${q}</div>`).join('')}
+<div class="clockw"><svg id="clk" viewBox="-110 -110 220 220"></svg><div style="text-align:center">
+<div class="row" style="justify-content:center"><b style="width:90px">Stunde</b><button class="sec" id="hm">−</button><button class="sec" id="hp">+</button></div>
+<div class="row" style="justify-content:center;margin-top:8px"><b style="width:90px">Minuten</b><button class="sec" id="mm">−</button><button class="sec" id="mp">+</button></div>
+<div style="margin-top:10px;font-size:15px;color:#555">Ihr könnt auch den langen Zeiger ziehen.</div></div></div>`+checkRow('Startuhr stellen'),
+ bind:d=>{let h=12,m=0;const draw=()=>{let o='<circle r="104" fill="#fff" stroke="#1d3557" stroke-width="6"/>';for(let i=1;i<=12;i++){const a=(i*30-90)*Math.PI/180;o+=`<text x="${(80*Math.cos(a)).toFixed(1)}" y="${(80*Math.sin(a)+8).toFixed(1)}" text-anchor="middle" font-size="22" font-weight="bold">${i}</text>`}
+   for(let i=0;i<60;i++){const a=(i*6-90)*Math.PI/180,r1=i%5?96:91;o+=`<line x1="${(r1*Math.cos(a)).toFixed(1)}" y1="${(r1*Math.sin(a)).toFixed(1)}" x2="${(101*Math.cos(a)).toFixed(1)}" y2="${(101*Math.sin(a)).toFixed(1)}" stroke="#333" stroke-width="${i%5?1:3}"/>`}
+   const ha=((h%12)+m/60)*30,ma=m*6;o+=`<line x1="0" y1="0" x2="0" y2="-50" stroke="#1d3557" stroke-width="9" stroke-linecap="round" transform="rotate(${ha})"/><line x1="0" y1="0" x2="0" y2="-84" stroke="#c0392b" stroke-width="5" stroke-linecap="round" transform="rotate(${ma})"/><circle r="7" fill="#1d3557"/>`;$('#clk').innerHTML=o};
+  const setM=v=>{v=((v%60)+60)%60;if(v!==m){m=v;sfx('tick')}draw()};
+  holdRepeat($('#hp'),()=>{h=h%12+1;sfx('tick');draw()});holdRepeat($('#hm'),()=>{h=(h+10)%12+1;sfx('tick');draw()});
+  holdRepeat($('#mp'),()=>{if(m+5>=60){h=h%12+1}setM(m+5)});holdRepeat($('#mm'),()=>{if(m-5<0){h=(h+10)%12+1}setM(m-5)});
+  const svg=$('#clk');let dr=false;const mv=e=>{let a=angleOf(svg,e)+90;if(a<0)a+=360;setM(Math.round(a/30)*5%60)};
+  svg.onpointerdown=e=>{dr=true;try{svg.setPointerCapture(e.pointerId)}catch(_){};mv(e)};svg.onpointermove=e=>{if(dr)mv(e)};svg.onpointerup=()=>dr=false;svg.onpointercancel=()=>dr=false;
+  window._clockSet=(hh,mm)=>{h=hh;m=mm;draw()};draw();$('#chk').onclick=()=>check(h+':'+String(m).padStart(2,'0'))}};
+
+/* ================= Seiten ================= */
+function intro(){return `<div class="card"><h1>${R.title}</h1>${says(R.intro)}
+<div class="task">Ihr habt <b>40 Minuten</b> und <b>3 Eulen-Federn</b> für Tipps. Nehmt Papier und Stift für Nebenrechnungen. Mit 🎵 und 🔊 oben schaltet ihr Musik und Töne an oder aus.</div>
+<div style="text-align:center;margin-top:16px"><button id="go" style="font-size:24px;padding:16px 40px">Los geht es!</button></div></div>`}
+function doorPage(i){const d=R.doors[i-1];return `<div class="card"><h1>Tür ${i}: ${d.title}</h1>${says(d.story)}<div class="task">${d.task}</div>${T[d.type].html(d)}${tipBtn()}</div>`}
+function rebusHTML(){return `<div class="rebus comic">${R.rebus.map(w=>`<div class="rword">${w.map(p=>p.e?`<div class="rp"><div class="em">${p.e}</div><div class="cnt">${'<i></i>'.repeat(p.n)}</div><div class="ops">${(p.del||[]).map(k=>`<span class="op del">${k}</span>`).join('')}${Object.entries(p.sub||{}).map(([k,v])=>`<span class="op">${k} = ${v}</span>`).join('')}</div></div>`:`<div class="rp"><div class="lt">${p.t}</div></div>`).join('')}</div>`).join('')}</div>`}
+function finale(){const used=Math.max(1,Math.round(((S.end||Date.now())-S.start)/60000));
+ return `<div class="card"><h1>🎉 ${R.finaleTitle}</h1>${says(R.climax)}
+<div class="card comic" style="background:#fffbea;border:4px solid #111;box-shadow:6px 6px 0 #111"><h2 class="comic" style="text-align:center;font-size:28px">${R.rebusTitle}</h2>${rebusHTML()}
+<div class="task comic" style="font-size:17px"><b>So lest ihr die Bilderschrift:</b> Sagt das Wort zum Bild. Die Kästchen zeigen, wie viele Buchstaben es hat. Eine <span class="op del">2</span> heißt: Der 2. Buchstabe fällt weg. <span class="op">5 = H</span> heißt: Der 5. Buchstabe wird ein H. Buchstaben neben dem Bild kommen dazu.</div></div>
+<div id="rv">${S.revealed?revealHTML(used):`<div class="task">Schreibt die ganze Botschaft in das Feld. Groß- und Kleinschreibung und Satzzeichen sind egal.</div><div class="answer"><input id="sinp" placeholder="Die Botschaft" autocomplete="off" spellcheck="false" style="text-transform:none;letter-spacing:0"><button id="rvb">Prüfen</button></div><div class="msg" id="msg"></div>`}</div></div>`}
+function norm(s){return s.toUpperCase().replace(/Ä/g,'AE').replace(/Ö/g,'OE').replace(/Ü/g,'UE').replace(/ß/g,'SS').replace(/[^A-Z0-9]/g,'')}
+function revealHTML(used){return `<div class="reveal comic burst">„${R.sentence}“</div>${says(R.ending)}<div class="card comic burst" style="background:#fff59d;border:4px solid #111;box-shadow:6px 6px 0 #111;text-align:center"><h2 class="comic" style="font-size:28px;margin:0">🔐 ${R.boxTitle}</h2><p style="font-size:20px;margin:6px 0">${R.boxText}</p><div class="dial">${KISTENCODE.split('').map(c=>`<div class="dnum">${c}</div>`).join('')}</div></div><p style="font-size:22px;text-align:center">Eure Zeit: <b>${used} Minuten</b> · Übrige Federn: <b>${S.feathers}</b></p>`}
+
+function ansicht(){const el=$('#ansicht');if(!ANSICHT){el.classList.add('hidden');return}el.classList.remove('hidden');
+ const names=['Start'].concat(R.doors.map((_,i)=>'Tür '+(i+1))).concat(['Ende']);
+ el.innerHTML='<b>Ansichtsmodus:</b> '+names.map((n,i)=>`<button class="${S.room===i?'':'sec'}" style="min-height:40px;padding:6px 12px" data-go="${i}">${n}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{S.room=+b.dataset.go;if(!S.start)S.start=Date.now();S.cool=0;S.end=S.room===N+1?Date.now():null;S.revealed=false;save();closeModal();render()})}
+function render(){bar();tick();ansicht();const r=S.room;
+ $('#main').innerHTML=r===0?intro():r<=N?doorPage(r):finale();window.scrollTo(0,0);
+ if(r===0)$('#go').onclick=()=>{S.start=Date.now();S.room=1;save();audio();startMusic();sfx(R.startSfx||'hoot');render()};
+ else if(r<=N){const d=R.doors[r-1];T[d.type].bind(d);bindTip();if(d.enterSfx)sfx(d.enterSfx)}
+ else{if(!S.revealed){const go=()=>{const m=$('#msg');if(hsh(norm($('#sinp').value))!==R.sentenceHash){sfx('wrong');m.className='msg bad';m.textContent='Das ist noch nicht die Botschaft. Prüft jedes Bild und jede Zahl noch einmal.';return}
+  S.revealed=true;save();$('#rv').innerHTML=revealHTML(Math.max(1,Math.round(((S.end||Date.now())-S.start)/60000)));sfx('fanfare');setTimeout(()=>sfx(R.endSfx||'sparkle'),900);if(window.snowBurst)snowBurst()};
+  $('#rvb').onclick=go;$('#sinp').addEventListener('keydown',e=>{if(e.key==='Enter')go()})}}}
+
+/* ================= Lehrkraft-Menü: Eule 2 s gedrückt halten ================= */
+let pt=null;const ob=$('#owlbtn');ob.addEventListener('pointerdown',()=>{pt=setTimeout(teacher,2000)});['pointerup','pointerleave'].forEach(e=>ob.addEventListener(e,()=>clearTimeout(pt)));ob.addEventListener('contextmenu',e=>e.preventDefault());
+function teacher(){modal(`<h2>Lehrkraft-Menü</h2><p>Bitte PIN eingeben.</p><input id="pin" type="password" inputmode="numeric" style="text-transform:none"><div class="row" style="margin-top:10px"><button id="pok">OK</button><button class="sec" onclick="closeModal()">Abbrechen</button></div>`);
+ $('#pok').onclick=()=>{if($('#pin').value!==PIN){closeModal();return}
+  modal(`<h2>Lehrkraft-Menü</h2><div class="row"><button id="t1">Tür überspringen</button><button id="t2">+1 Feder</button><button id="t3" style="background:#c0392b">Alles zurücksetzen</button><button class="sec" onclick="closeModal()">Schließen</button></div>`);
+  $('#t1').onclick=()=>{if(S.room>=1&&S.room<=N){if(!S.start)S.start=Date.now();closeModal();next()}else closeModal()};
+  $('#t2').onclick=()=>{S.feathers++;save();bar();closeModal();render()};
+  $('#t3').onclick=()=>{S={room:0,feathers:3,start:null,end:null,tips:{},cool:0,music:S.music,sfx:S.sfx,revealed:false};save();closeModal();render()}}}
+
+const q=new URLSearchParams(location.search);
+if(q.get('vorschau')){preview=true;S.room=+q.get('vorschau');S.start=Date.now()-5*60000;if(S.room===N+1)S.end=Date.now()}else load();
+render();
+</script>
+</body></html>
